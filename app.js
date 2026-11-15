@@ -5,7 +5,7 @@ const path = require('path');
 require('dotenv').config(); // Chargement des variables d'environnement
 
 // Connexion à la base de données
-mongoose.connect(process.env.DB_CONECTION_URI,)
+mongoose.connect(process.env.DB_CONNECTION_URI,)
     .then(() => console.log('Successful database server connection'))
     .catch(error => console.error('Connection to database server failed !', error));
 
@@ -25,7 +25,7 @@ app.use('/', indexRouter);
 app.use('/auth', authRouter);
 app.use('/api', apiRouter);
 
-// Page pour les erreurs 404, mais pas pour les requetes api
+// Page pour les erreurs 404, mais pas pour les requêtes API
 app.use((req, res, next) => {
     if (req.originalUrl.includes('/api')) {
         return next();

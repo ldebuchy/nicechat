@@ -60,7 +60,7 @@ getMessages = async (req, res) => {
 
         let messages = [];
         
-        // On récupère les messages trié par date situé entre les deux index
+        // On récupère les messages triés par date situés entre les deux index
         messages = await Message.find({channel_id: channelId, workspace_id: workspaceId})
             .sort({created_at: 1})
             .skip(start)

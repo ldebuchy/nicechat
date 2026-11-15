@@ -47,9 +47,9 @@ const register = async (req, res) => {
             return res.status(400).json({ message: 'Username is too short' });
         }
         
-        // refuser si le nom d'utilisateur contient des caractères autres que des lettres minuscules, des chiffres, des points et des backspace (espace non accepté pour éviter les problèmes de compatibilité avec les URL)
+        // refuser si le nom d'utilisateur contient des caractères autres que des lettres minuscules, des chiffres, des points et des underscores (espace non accepté pour éviter les problèmes de compatibilité avec les URL)
         if (!/^[a-z0-9._]+$/.test(username)) {
-            return res.status(400).json({ message: 'Username can only contain lowercase letters, numbers, dots and backspaces' });
+            return res.status(400).json({ message: 'Username can only contain lowercase letters, numbers, dots and underscores' });
         }
         
         //refuser si l'email n'est pas valide

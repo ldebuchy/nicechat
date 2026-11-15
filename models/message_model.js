@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
 
-// Définition du schéma pour les espaces de travail
+// Définition du schéma pour les messages
 const messageSchema = mongoose.Schema({
     content: {type: String, required: true},
     created_at: {type: Date, default: Date.now},

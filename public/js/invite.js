@@ -1,4 +1,4 @@
-// On fait la requete asychrone fetch API matchInvite pouir faire rejoindre l'utilisateur à un workspace dont le code est dans l'url
+// On fait la requête asynchrone fetch vers l'API matchInvite pour faire rejoindre l'utilisateur à un workspace dont le code est dans l'url
 
 const matchInvite = async () => {
     const url = window.location.href;

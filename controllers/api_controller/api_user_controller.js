@@ -7,7 +7,7 @@ const getUser = (req, res) => {
     // si un paramètre est passé dans la requête, on récupère l'utilisateur correspondant sinon on récupère l'utilisateur connecté
     const _id = req.params.id || req.user._id;
     
-    // on tient compte dui cas ou l'utilisateur n'existe pas
+    // on tient compte du cas où l'utilisateur n'existe pas
     User.findById(_id).then((user) => {
         if (!user) {
             return res.status(404).send();

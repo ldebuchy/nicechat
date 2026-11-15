@@ -21,7 +21,7 @@ const createWorkspace = async (req, res) => {
         // Assigner la couleur de l'icône par défaut
         workspace.icon_color = req.body.icon_color || `#${Math.floor(Math.random()*16777215).toString(16).padStart(6, '0')}`;
         
-        // Générer un canal par défaut
+        // Générer les canaux par défaut
         workspace.channels.push({name: 'information'});
         workspace.channels.push({name: 'general'});
         workspace.channels.push({name: 'hors-sujet'});
@@ -138,7 +138,7 @@ const deleteWorkspace = async (req, res) => {
         return res.status(403).send({error: "You are not allowed to delete this workspace"});
     }
     
-    // On supprime le workspace de la liste des workspaces de tout les membres
+    // On supprime le workspace de la liste des workspaces de tous les membres
     const members = await User.find({workspaces: workspace._id});
     for (const member of members) {
         member.workspaces.pull(workspace._id);
