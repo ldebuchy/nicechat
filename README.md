@@ -2,7 +2,7 @@
 
 A lightweight, Discord-inspired chat application built with **Node.js**, **Express** and **MongoDB**. Users create workspaces, organise conversations into channels, invite people with a shareable link and chat in near real time.
 
-Built solo in one week (June 2024) as a full-stack project covering REST API design, JWT authentication, data modelling and continuous deployment to a VPS.
+Built solo in one week (June 2024) as a full-stack project covering REST API design, JWT authentication and data modelling.
 
 <!-- Add a screenshot of the channels page here, for example:
 ![Nicechat screenshot](docs/screenshot.png)
@@ -18,8 +18,6 @@ Built solo in one week (June 2024) as a full-stack project covering REST API des
 - **Members panel**: lists the workspace members, with a crown for the owner and the current user shown first.
 - **Single-page navigation**: switching workspace or channel uses the History API, so there is no full page reload and the browser back and forward buttons keep working.
 - **Administration**: an admin account (defined through an environment variable) can list and delete users, and delete any workspace or channel.
-- **Continuous deployment**: every push to `main` is automatically deployed to a VPS with GitHub Actions.
-
 ## Tech stack
 
 | Layer | Technologies |
@@ -28,8 +26,6 @@ Built solo in one week (June 2024) as a full-stack project covering REST API des
 | Database | MongoDB, Mongoose 8 |
 | Authentication | JSON Web Tokens (jsonwebtoken), bcrypt |
 | Frontend | HTML, CSS, vanilla JavaScript |
-| CI/CD | GitHub Actions, rsync over SSH, PM2 |
-
 ## Architecture
 
 The project follows an MVC-style structure:
@@ -43,8 +39,7 @@ nicechat/
 ├── middleware/auth.js      # JWT verification for every /api route
 ├── models/                 # Mongoose schemas: User, Workspace, Message
 ├── views/                  # HTML pages (home, channels, auth, invite, admin, 404)
-├── public/                 # Static assets: CSS, client-side JS, images
-└── .github/workflows/      # Deployment pipeline
+└── public/                 # Static assets: CSS, client-side JS, images
 ```
 
 The server serves static HTML pages, then the browser talks to the REST API with a Bearer token stored in `localStorage`. A small guard script redirects to the login page when the token is missing or expired, and sends the user back to the page they requested once logged in.
@@ -89,14 +84,3 @@ npm start      # or `npm run dev` to restart automatically on file changes
 ```
 
 The application is available at http://localhost:3000.
-
-## Deployment
-
-Every push to `main` triggers the workflow in `.github/workflows/deploy.yml`, which:
-
-1. checks out the code and sets up Node.js 20,
-2. syncs the files to the VPS with rsync over SSH (the server's `.env` is left untouched),
-3. installs the dependencies on the server,
-4. restarts the application with PM2.
-
-The workflow relies on four repository secrets: `SSH_PRIVATE_KEY`, `VPS_HOST`, `VPS_USER` and `VPS_DEPLOY_PATH`.
