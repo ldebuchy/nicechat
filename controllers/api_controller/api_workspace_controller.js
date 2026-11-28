@@ -145,6 +145,9 @@ const deleteWorkspace = async (req, res) => {
         await member.save();
     }
     
+    // On supprime les messages de tous les channels du workspace
+    await Message.deleteMany({workspace_id: workspace._id});
+
     // On supprime le workspace
     Workspace.findByIdAndDelete(req.params.id).then((workspace) => {
         if (!workspace) {
