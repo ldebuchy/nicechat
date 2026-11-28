@@ -57,7 +57,15 @@ The server serves static HTML pages, then the browser talks to the REST API with
 
 ## Getting started
 
-**Prerequisites**: Node.js 20 and a MongoDB instance (local or MongoDB Atlas).
+**Prerequisites**: Node.js 20 to 24 and a MongoDB instance (local, Docker or MongoDB Atlas).
+
+> Node.js 25+ is not supported yet: `jsonwebtoken` depends on `buffer-equal-constant-time`, which uses `SlowBuffer`, an API removed from recent Node.js versions.
+
+To run MongoDB locally with Docker:
+
+```bash
+docker run -d --name nicechat-mongo -p 27017:27017 -v nicechat-mongo-data:/data/db mongo:7
+```
 
 ```bash
 git clone https://github.com/ldebuchy/nicechat.git
@@ -65,7 +73,7 @@ cd nicechat
 npm install
 ```
 
-Create a `.env` file at the root of the project:
+Copy `.env.example` to `.env` at the root of the project and fill it in:
 
 ```env
 DB_CONNECTION_URI=mongodb://localhost:27017/nicechat
@@ -77,7 +85,7 @@ ADMIN_ID=<MongoDB _id of the admin user>
 Then start the server:
 
 ```bash
-node app.js
+npm start      # or `npm run dev` to restart automatically on file changes
 ```
 
 The application is available at http://localhost:3000.
