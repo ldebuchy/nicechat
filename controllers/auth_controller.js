@@ -3,9 +3,16 @@ const User = require('../models/user_model');
 const bcrypt = require('bcrypt');
 require('dotenv').config();
 
+// Vérifie que chaque valeur est une chaîne non vide (refuse les objets comme { $ne: null })
+const areNonEmptyStrings = (...values) => values.every(value => typeof value === 'string' && value.length > 0);
+
 const login = async (req, res) => {
     const { username, password } = req.body;
-    
+
+    if (!areNonEmptyStrings(username, password)) {
+        return res.status(400).json({ message: 'Username and password are required' });
+    }
+
     try {
         // Trouver l'utilisateur par username ou email
         const user = await User.findOne({ $or: [{ username }, { email: username }] });
@@ -34,7 +41,11 @@ const login = async (req, res) => {
     
 const register = async (req, res) => {
     const { username, email, password } = req.body;
-    
+
+    if (!areNonEmptyStrings(username, email, password)) {
+        return res.status(400).json({ message: 'Username, email and password are required' });
+    }
+
     try {
         // Vérifier si l'utilisateur existe déjà
         const user = await User.findOne({ $or: [{ username }, { email }] });
