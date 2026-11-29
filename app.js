@@ -25,10 +25,10 @@ app.use('/', indexRouter);
 app.use('/auth', authRouter);
 app.use('/api', apiRouter);
 
-// Page pour les erreurs 404, mais pas pour les requêtes API
-app.use((req, res, next) => {
-    if (req.originalUrl.includes('/api')) {
-        return next();
+// Erreurs 404 : JSON pour l'API, page HTML pour le reste
+app.use((req, res) => {
+    if (req.path.startsWith('/api/') || req.path === '/api') {
+        return res.status(404).json({ message: 'Route not found' });
     }
     res.status(404).sendFile(path.join(__dirname, 'views', '404.html'));
 });
