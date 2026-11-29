@@ -12,7 +12,7 @@ const login = async (req, res) => {
         if (!user) {
             // Attendre pour éviter les attaques par force brute
             await new Promise(resolve => setTimeout(resolve, 1000));
-            return res.status(401).json({ message: 'User not found' });
+            return res.status(401).json({ message: 'Invalid credentials' });
         }
 
         // Comparer le mot de passe fourni avec le mot de passe chiffré stocké
@@ -20,7 +20,7 @@ const login = async (req, res) => {
         if (!isMatch) {
             // Attendre pour éviter les attaques par force brute
             await new Promise(resolve => setTimeout(resolve, 1000));
-            return res.status(401).json({ message: 'Incorrect password' });
+            return res.status(401).json({ message: 'Invalid credentials' });
         }
 
         // Si le mot de passe est correct, générer un token JWT
