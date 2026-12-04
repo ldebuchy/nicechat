@@ -2,21 +2,35 @@ const User = require('../../models/user_model');
 const Workspace = require('../../models/workspace_model');
 const Message = require('../../models/message_model');
 
+// Vérifie que le workspace et le channel existent et que l'utilisateur est membre du workspace.
+// Renvoie une erreur {status, message} si l'accès est refusé, null sinon.
+const checkChannelAccess = async (workspaceId, channelId, userId) => {
+    const workspace = await Workspace.findById(workspaceId);
+    if (!workspace) {
+        return {status: 404, message: 'Workspace not found'};
+    }
+
+    if (!workspace.members.includes(userId)) {
+        return {status: 403, message: 'You are not a member of this workspace'};
+    }
+
+    if (!workspace.channels.id(channelId)) {
+        return {status: 404, message: 'Channel not found'};
+    }
+
+    return null;
+}
+
 const createMessage = async (req, res) => {
     const {workspaceId, channelId} = req.params;
     const content = req.body.message;
     const userId = req.user._id;
     const parentId = req.body.parent_id;
-    
-    try {
-        const workspace = await Workspace.findById(workspaceId);
-        if (!workspace) {
-            return res.status(404).send({message: 'Workspace not found'});
-        }
 
-        const channel = workspace.channels.id(channelId);
-        if (!channel) {
-            return res.status(404).send({message: 'Channel not found'});
+    try {
+        const accessError = await checkChannelAccess(workspaceId, channelId, userId);
+        if (accessError) {
+            return res.status(accessError.status).send({message: accessError.message});
         }
 
         const message = new Message({
@@ -38,19 +52,13 @@ const createMessage = async (req, res) => {
 getMessages = async (req, res) => {
     const {workspaceId, channelId} = req.params;
     let {start, end} = req.query;
-    
+
     try {
-        const workspace = await Workspace.findById(workspaceId);
-        if (!workspace) {
-            return res.status(404).send({message: 'Workspace not found'});
+        const accessError = await checkChannelAccess(workspaceId, channelId, req.user._id);
+        if (accessError) {
+            return res.status(accessError.status).send({message: accessError.message});
         }
-        
-        const channel = workspace.channels.id(channelId);
-        if (!channel) {
-            return res.status(404).send({message: 'Channel not found'});
-        }
-        
-        
+
         if (!start) {
             start = 0;
         }
@@ -76,16 +84,11 @@ const getLastMessageDate = async (req, res) => {
     const {workspaceId, channelId} = req.params;
     
     try {
-        const workspace = await Workspace.findById(workspaceId);
-        if (!workspace) {
-            return res.status(404).send({message: 'Workspace not found'});
+        const accessError = await checkChannelAccess(workspaceId, channelId, req.user._id);
+        if (accessError) {
+            return res.status(accessError.status).send({message: accessError.message});
         }
-        
-        const channel = workspace.channels.id(channelId);
-        if (!channel) {
-            return res.status(404).send({message: 'Channel not found'});
-        }
-        
+
         const message = await Message.find({channel_id: channelId, workspace_id: workspaceId})
             .sort({created_at: -1})
             .limit(1);
