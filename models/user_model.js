@@ -7,6 +7,14 @@ const userSchema = mongoose.Schema({
     password: {type: String, required: true},
     workspaces: [{type: mongoose.Schema.Types.ObjectId, ref: 'Workspaces'}],
     created_at: {type: Date, default: Date.now}
+}, {
+    // Le hash du mot de passe ne doit jamais sortir dans une réponse JSON
+    toJSON: {
+        transform: (doc, ret) => {
+            delete ret.password;
+            return ret;
+        }
+    }
 });
 
 userSchema.pre('save', async function(next) {

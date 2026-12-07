@@ -30,7 +30,7 @@ router.post('/message/:workspaceId/:channelId', auth, msg.createMessage); // pos
 router.get('/message/:workspaceId/:channelId', auth, msg.getMessages); // get messages of a channel
 //router.delete('/message/:workspaceId/:channelId/:id', auth, msg.deleteMessage); // delete a message
 
-// Pour connaitre la date du dernier message d'un channel
+// Pour connaître la date du dernier message d'un channel
 router.get('/message/:workspaceId/:channelId/last', auth, msg.getLastMessageDate);
     
 module.exports = router;

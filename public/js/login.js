@@ -1,5 +1,5 @@
 if (window.location.search === '?registered=true') {
-    // Attend 1 seconde avant d'afficher l'alerte
+    // Attend une demi-seconde avant d'afficher l'alerte
     setTimeout(() => alert('Votre compte a été créé avec succès. Vous pouvez maintenant vous connecter.'), 500);
 }
 

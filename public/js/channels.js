@@ -218,7 +218,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 // Les membres
                 document.getElementById('members').innerHTML = ``;
                 workspace.members.forEach(member => {
-                    // On, récupère le nom du membre via l'api
+                    // On récupère le nom du membre via l'API
                     fetch(`/api/user/${member}` , {headers: { Authorization: `Bearer ${token}` }})
                         .then(response => response.json())
                         .then(member => {
@@ -259,7 +259,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         });
                 });
 
-                // L'envoie de message
+                // L'envoi de messages
                 document.getElementById('chat_input').innerHTML = `
                     <textarea id="message_input" autofocus placeholder="Message"></textarea>
                 `;
@@ -294,7 +294,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             console.log('Message envoyé:', await response.json());
                             await refreshMessages(currentWorkspaceID, currentChannelID);
                         } else {
-                            alert('Une erreur est survenue lors de l\'envoie du message');
+                            alert('Une erreur est survenue lors de l\'envoi du message');
                         }
                     }
                     document.getElementById('message_input').hasEventListener = true;
@@ -303,7 +303,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 // Ajouter un channel
                 if (workspace.owner_id === user._id) {
                     document.getElementById('add_channel').addEventListener('click', async () => {
-                        const channel_name = prompt('Entrez le nom du channel. Seuls les caractères alphanumériques minuscule et les tirets sont autorisés.');
+                        const channel_name = prompt('Entrez le nom du channel. Seuls les caractères alphanumériques minuscules et les tirets sont autorisés.');
                         if (channel_name) {
                             const response = await fetch(`/api/workspace/${currentWorkspaceID}/channel`, {
                                 method: 'POST',
@@ -351,13 +351,13 @@ document.addEventListener('DOMContentLoaded', function() {
                             if (response.ok) {
                                 window.location.href = '/channels';
                             } else {
-                                alert('Une erreur est survenue lors de la suppression du workspace');
+                                alert('Une erreur est survenue en quittant le workspace');
                             }
                         }
                     });
                 }
                 
-                /// Inviter des membres
+                // Inviter des membres
                 document.getElementById('invite').addEventListener('click', async () => {
                     const invite = prompt('Invitez des membres en partageant ce lien:', `${window.location.origin}/invite/${workspace.workspace_code}`);
                 });
@@ -384,10 +384,10 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         }
 
-        // Fonction pour obtenir le nombre de messages du serveur
+        // Fonction pour obtenir la date du dernier message du serveur
         const getLastMessage = async (workspaceID, channelID) => {
             const response = await fetch(`/api/message/${workspaceID}/${channelID}/last`, {
-                headers: { Authorization: `Bearer ${token}` } // Remplacez 'token' par votre token actuel
+                headers: { Authorization: `Bearer ${token}` }
             });
             const data = await response.json();
             return data.data;
@@ -442,7 +442,6 @@ document.addEventListener('DOMContentLoaded', function() {
             if (!end) {
                 end = await getLastMessage(currentWorkspaceID, currentChannelID);
             }
-            // Mettez ici votre logique pour rafraîchir les messages
             const response = await fetch(`/api/message/${currentWorkspaceID}/${currentChannelID}?start=${start}&end=${end}`, {
                 headers: {'Content-Type': 'application/json', Authorization: `Bearer ${token}`},
             });
@@ -453,7 +452,7 @@ document.addEventListener('DOMContentLoaded', function() {
             displayMessages(currentChannelMessages);
         }
 
-        // Fonction pour vérifier le nombre de messages
+        // Fonction pour vérifier la date du dernier message
         const checkLastMessageDate = async (currentWorkspaceID, currentChannelID) => {
             const serverLastMessageDate = await getLastMessage(currentWorkspaceID, currentChannelID);
             if (serverLastMessageDate !== currentChannelLastMessageDate) {
@@ -465,10 +464,10 @@ document.addEventListener('DOMContentLoaded', function() {
         
         
         
-        // Éxécution
+        // Exécution
 
         if (window.location.search === '?invited=true') {
-            // Attend 1 seconde avant d'afficher l'alerte
+            // Attend une demi-seconde avant d'afficher l'alerte
             setTimeout(() => alert('Vous avez rejoint le workspace avec succès.'), 500);
         }
         document.getElementById('message_input').focus();
@@ -477,10 +476,10 @@ document.addEventListener('DOMContentLoaded', function() {
         
         await loadWorkspace(currentWorkspaceID);
         
-        // On rafraichis messages
+        // On rafraîchit les messages
         await refreshMessages(currentWorkspaceID, currentChannelID);
         
-        // Boucle pour vérifier le nombre de messages et les rafraîchir si nécessaire
+        // Boucle pour vérifier la date du dernier message et rafraîchir les messages si nécessaire
         setInterval(async () => {
             await checkLastMessageDate(currentWorkspaceID, currentChannelID);
         }, 1000);
